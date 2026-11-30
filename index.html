@@ -3626,7 +3626,11 @@ function onTestKeyChange() {
   const year  = document.getElementById('testYearInput')?.value?.trim();
   if (!grade || !round || !year) return;
   const master = findDeviationMaster(grade, round, year, testKind);
-  if (!master?.averages) return;
+  if (!master) return;
+  // 先に点数が入力済みでも偏差値を再計算する
+  autoCalcDeviation();
+  autoCalcSingleDeviation();
+  if (!master.averages) return;
   const avg = master.averages;
   // 一括入力の平均点
   for (const s of TEST_SUBJECTS) {
